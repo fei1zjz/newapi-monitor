@@ -14,15 +14,16 @@
         
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background: #0f172a;
-            color: #e2e8f0;
+            background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 50%, #e0f7fa 100%);
+            color: #1e3a5f;
             min-height: 100vh;
         }
         
         .header {
-            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 50%, #38bdf8 100%);
             padding: 20px 30px;
-            border-bottom: 1px solid #475569;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 0 4px 20px rgba(2, 132, 199, 0.3);
         }
         
         .header h1 {
@@ -31,6 +32,8 @@
             display: flex;
             align-items: center;
             gap: 10px;
+            color: #ffffff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
         
         .header .status {
@@ -38,22 +41,25 @@
             align-items: center;
             gap: 6px;
             font-size: 14px;
-            color: #10b981;
+            color: #e0f2fe;
             margin-left: 20px;
+            background: rgba(255,255,255,0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
         }
         
         .header .status::before {
             content: '';
             width: 8px;
             height: 8px;
-            background: #10b981;
+            background: #4ade80;
             border-radius: 50%;
             animation: pulse 2s infinite;
         }
         
         @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
         }
         
         .container {
@@ -71,52 +77,56 @@
         }
         
         .stat-card {
-            background: linear-gradient(135deg, #1e293b 0%, #252f47 100%);
-            border-radius: 12px;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+            border-radius: 16px;
             padding: 24px;
-            border: 1px solid #334155;
-            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid rgba(14, 165, 233, 0.2);
+            box-shadow: 0 4px 20px rgba(14, 165, 233, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
         }
         
         .stat-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(14, 165, 233, 0.2);
         }
         
         .stat-card .icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 12px;
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 24px;
+            font-size: 28px;
             margin-bottom: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
         }
         
-        .stat-card.users .icon { background: rgba(59, 130, 246, 0.2); }
-        .stat-card.calls .icon { background: rgba(16, 185, 129, 0.2); }
-        .stat-card.tokens .icon { background: rgba(245, 158, 11, 0.2); }
-        .stat-card.quota .icon { background: rgba(139, 92, 246, 0.2); }
-        .stat-card.today-calls .icon { background: rgba(236, 72, 153, 0.2); }
-        .stat-card.today-tokens .icon { background: rgba(14, 165, 233, 0.2); }
+        .stat-card.users .icon { background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%); }
+        .stat-card.calls .icon { background: linear-gradient(135deg, #22d3ee 0%, #06b6d4 100%); }
+        .stat-card.tokens .icon { background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%); }
+        .stat-card.quota .icon { background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%); }
+        .stat-card.today-calls .icon { background: linear-gradient(135deg, #22d3ee 0%, #0891b2 100%); }
+        .stat-card.today-tokens .icon { background: linear-gradient(135deg, #67e8f9 0%, #06b6d4 100%); }
         
         .stat-card .label {
             font-size: 14px;
-            color: #94a3b8;
+            color: #64748b;
             margin-bottom: 8px;
+            font-weight: 500;
         }
         
         .stat-card .value {
             font-size: 32px;
             font-weight: 700;
-            color: #f8fafc;
+            color: #0c4a6e;
             margin-bottom: 8px;
         }
         
         .stat-card .change {
             font-size: 13px;
-            color: #10b981;
+            color: #0ea5e9;
+            font-weight: 500;
         }
         
         /* 图表区域 */
@@ -128,17 +138,18 @@
         }
         
         .chart-card {
-            background: #1e293b;
-            border-radius: 12px;
-            padding: 20px;
-            border: 1px solid #334155;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid rgba(14, 165, 233, 0.2);
+            box-shadow: 0 4px 20px rgba(14, 165, 233, 0.1);
         }
         
         .chart-card h3 {
             font-size: 16px;
             font-weight: 600;
             margin-bottom: 20px;
-            color: #f1f5f9;
+            color: #0c4a6e;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -158,10 +169,11 @@
         }
         
         .table-card {
-            background: #1e293b;
-            border-radius: 12px;
-            padding: 20px;
-            border: 1px solid #334155;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid rgba(14, 165, 233, 0.2);
+            box-shadow: 0 4px 20px rgba(14, 165, 233, 0.1);
             overflow: hidden;
         }
         
@@ -169,7 +181,7 @@
             font-size: 16px;
             font-weight: 600;
             margin-bottom: 16px;
-            color: #f1f5f9;
+            color: #0c4a6e;
         }
         
         .data-table {
@@ -181,18 +193,20 @@
         .data-table th {
             text-align: left;
             padding: 12px;
-            color: #94a3b8;
-            font-weight: 500;
-            border-bottom: 1px solid #334155;
+            color: #0c4a6e;
+            font-weight: 600;
+            border-bottom: 2px solid #bae6fd;
+            background: rgba(14, 165, 233, 0.05);
         }
         
         .data-table td {
             padding: 12px;
-            border-bottom: 1px solid #1e293b;
+            border-bottom: 1px solid #e0f2fe;
+            color: #334155;
         }
         
         .data-table tr:hover td {
-            background: #252f47;
+            background: rgba(14, 165, 233, 0.05);
         }
         
         .data-table tr:last-child td {
@@ -201,17 +215,18 @@
         
         /* 实时日志 */
         .logs-section {
-            background: #1e293b;
-            border-radius: 12px;
-            padding: 20px;
-            border: 1px solid #334155;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid rgba(14, 165, 233, 0.2);
+            box-shadow: 0 4px 20px rgba(14, 165, 233, 0.1);
         }
         
         .logs-section h3 {
             font-size: 16px;
             font-weight: 600;
             margin-bottom: 16px;
-            color: #f1f5f9;
+            color: #0c4a6e;
         }
         
         .logs-container {
@@ -224,13 +239,14 @@
             grid-template-columns: 80px 120px 150px 100px 100px 80px 150px;
             gap: 12px;
             padding: 12px;
-            border-bottom: 1px solid #334155;
+            border-bottom: 1px solid #e0f2fe;
             font-size: 13px;
             align-items: center;
         }
         
         .log-item:hover {
-            background: #252f47;
+            background: rgba(14, 165, 233, 0.05);
+            border-radius: 8px;
         }
         
         .log-item .time {
@@ -238,25 +254,30 @@
         }
         
         .log-item .user {
-            color: #60a5fa;
-            font-weight: 500;
+            color: #0284c7;
+            font-weight: 600;
         }
         
         .log-item .model {
-            color: #a78bfa;
+            color: #0ea5e9;
         }
         
         .log-item .tokens {
-            color: #fbbf24;
+            color: #0891b2;
+            font-weight: 500;
         }
         
         .log-item .quota {
-            color: #34d399;
+            color: #06b6d4;
+            font-weight: 500;
         }
         
         .log-item .group {
-            color: #94a3b8;
+            color: #64748b;
             font-size: 12px;
+            background: #e0f2fe;
+            padding: 2px 8px;
+            border-radius: 12px;
         }
         
         .loading {
@@ -279,13 +300,13 @@
             width: 56px;
             height: 56px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
             border: none;
             color: white;
             font-size: 24px;
             cursor: pointer;
-            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
-            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 20px rgba(14, 165, 233, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -293,7 +314,7 @@
         
         .refresh-btn:hover {
             transform: scale(1.1);
-            box-shadow: 0 6px 30px rgba(59, 130, 246, 0.5);
+            box-shadow: 0 6px 30px rgba(14, 165, 233, 0.5);
         }
         
         .refresh-btn.spinning {
@@ -303,6 +324,26 @@
         @keyframes spin {
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
+        }
+        
+        /* 滚动条样式 */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f0f9ff;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #bae6fd;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7dd3fc;
         }
         
         /* 响应式 */
@@ -502,15 +543,15 @@
                             datasets: [{
                                 label: '调用次数',
                                 data: calls,
-                                borderColor: '#3b82f6',
-                                backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                                borderColor: '#0ea5e9',
+                                backgroundColor: 'rgba(14, 165, 233, 0.1)',
                                 tension: 0.4,
                                 fill: true
                             }, {
                                 label: 'Token 消耗',
                                 data: tokens,
-                                borderColor: '#f59e0b',
-                                backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                                borderColor: '#06b6d4',
+                                backgroundColor: 'rgba(6, 182, 212, 0.1)',
                                 tension: 0.4,
                                 fill: true,
                                 yAxisID: 'y1'
@@ -521,12 +562,27 @@
                             maintainAspectRatio: false,
                             interaction: { mode: 'index', intersect: false },
                             plugins: {
-                                legend: { labels: { color: '#94a3b8' } }
+                                legend: { 
+                                    labels: { 
+                                        color: '#0c4a6e',
+                                        font: { weight: '600' }
+                                    } 
+                                }
                             },
                             scales: {
-                                x: { ticks: { color: '#64748b' }, grid: { color: '#334155' } },
-                                y: { ticks: { color: '#64748b' }, grid: { color: '#334155' } },
-                                y1: { position: 'right', ticks: { color: '#64748b' }, grid: { display: false } }
+                                x: { 
+                                    ticks: { color: '#64748b' }, 
+                                    grid: { color: 'rgba(14, 165, 233, 0.1)' } 
+                                },
+                                y: { 
+                                    ticks: { color: '#64748b' }, 
+                                    grid: { color: 'rgba(14, 165, 233, 0.1)' } 
+                                },
+                                y1: { 
+                                    position: 'right', 
+                                    ticks: { color: '#64748b' }, 
+                                    grid: { display: false } 
+                                }
                             }
                         }
                     });
@@ -563,13 +619,13 @@
                             datasets: [{
                                 label: '调用次数',
                                 data: calls,
-                                backgroundColor: 'rgba(59, 130, 246, 0.8)',
-                                borderRadius: 4
+                                backgroundColor: 'rgba(14, 165, 233, 0.8)',
+                                borderRadius: 6
                             }, {
                                 label: 'Token 消耗',
                                 data: tokens,
-                                backgroundColor: 'rgba(16, 185, 129, 0.8)',
-                                borderRadius: 4,
+                                backgroundColor: 'rgba(6, 182, 212, 0.8)',
+                                borderRadius: 6,
                                 yAxisID: 'y1'
                             }]
                         },
@@ -577,12 +633,27 @@
                             responsive: true,
                             maintainAspectRatio: false,
                             plugins: {
-                                legend: { labels: { color: '#94a3b8' } }
+                                legend: { 
+                                    labels: { 
+                                        color: '#0c4a6e',
+                                        font: { weight: '600' }
+                                    } 
+                                }
                             },
                             scales: {
-                                x: { ticks: { color: '#64748b' }, grid: { color: '#334155' } },
-                                y: { ticks: { color: '#64748b' }, grid: { color: '#334155' } },
-                                y1: { position: 'right', ticks: { color: '#64748b' }, grid: { display: false } }
+                                x: { 
+                                    ticks: { color: '#64748b' }, 
+                                    grid: { color: 'rgba(14, 165, 233, 0.1)' } 
+                                },
+                                y: { 
+                                    ticks: { color: '#64748b' }, 
+                                    grid: { color: 'rgba(14, 165, 233, 0.1)' } 
+                                },
+                                y1: { 
+                                    position: 'right', 
+                                    ticks: { color: '#64748b' }, 
+                                    grid: { display: false } 
+                                }
                             }
                         }
                     });
@@ -625,8 +696,8 @@
                             datasets: [{
                                 data: calls,
                                 backgroundColor: [
-                                    '#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6',
-                                    '#ec4899', '#14b8a6', '#f97316', '#6366f1', '#84cc16'
+                                    '#0ea5e9', '#06b6d4', '#38bdf8', '#22d3ee', '#67e8f9',
+                                    '#60a5fa', '#3b82f6', '#2563eb', '#0284c7', '#0891b2'
                                 ]
                             }]
                         },
@@ -634,7 +705,13 @@
                             responsive: true,
                             maintainAspectRatio: false,
                             plugins: {
-                                legend: { position: 'right', labels: { color: '#94a3b8' } }
+                                legend: { 
+                                    position: 'right', 
+                                    labels: { 
+                                        color: '#0c4a6e',
+                                        font: { weight: '600' }
+                                    } 
+                                }
                             }
                         }
                     });
@@ -666,8 +743,8 @@
                             datasets: [{
                                 label: '调用次数',
                                 data: calls,
-                                backgroundColor: 'rgba(139, 92, 246, 0.8)',
-                                borderRadius: 4
+                                backgroundColor: 'rgba(14, 165, 233, 0.8)',
+                                borderRadius: 6
                             }]
                         },
                         options: {
@@ -678,8 +755,17 @@
                                 legend: { display: false }
                             },
                             scales: {
-                                x: { ticks: { color: '#64748b' }, grid: { color: '#334155' } },
-                                y: { ticks: { color: '#94a3b8' }, grid: { display: false } }
+                                x: { 
+                                    ticks: { color: '#64748b' }, 
+                                    grid: { color: 'rgba(14, 165, 233, 0.1)' } 
+                                },
+                                y: { 
+                                    ticks: { 
+                                        color: '#0c4a6e',
+                                        font: { weight: '500' }
+                                    }, 
+                                    grid: { display: false } 
+                                }
                             }
                         }
                     });
